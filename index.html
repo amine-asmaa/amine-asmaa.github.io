@@ -223,6 +223,7 @@
   input[type=text]:focus { box-shadow: 0 0 0 3px rgba(163, 130, 63, .25); }
   textarea:focus { border-bottom-color: var(--gold); }
   .field b { color: #b3261e; font-weight: 600; }
+  .field small { font-size: .82em; font-style: normal; }
   .missing, .choices.missing .choice { border-color: #b3261e !important; box-shadow: 0 0 0 3px rgba(179, 38, 30, .18); }
   .need { color: #b3261e; font-size: 17px; line-height: 1.45; margin: 10px 0 4px; font-weight: 600; text-wrap: balance; }
   textarea { min-height: 76px; resize: vertical; margin-top: 18px; }
@@ -435,7 +436,7 @@
     <h2 class="script" data-t="rsvpTitle">Serez-vous des nôtres&nbsp;?</h2>
     <p class="note" id="oneEach" data-t="oneEach" hidden>Une réponse par personne : chacun répond pour lui-même.</p>
     <label class="field" id="nameField" hidden>
-      <span data-t="nameLabel">Votre prénom et nom</span>
+      <span data-t="nameLabel">Votre prénom et nom <b>*</b> <small>(obligatoire)</small></span>
       <input type="text" id="nameInput" autocomplete="name" autocapitalize="words" maxlength="80" data-tp="namePh" placeholder="Ex. : Mohamed Benali">
     </label>
     <div class="choices" id="choices">
@@ -491,9 +492,9 @@
       maps: 'Ouvrir dans Google Maps', waze: 'Itinéraire avec Waze',
       rsvpCaps: 'Réponse avant le 16 décembre', rsvpTitle: 'Serez-vous des nôtres&nbsp;?',
       oneEach: 'Une réponse par personne : chacun répond pour lui-même.',
-      nameLabel: 'Votre prénom et nom <b>*</b>', namePh: 'Ex. : Mohamed Benali',
-      needName: 'Écrivez d\'abord votre prénom et votre nom dans la case en haut.',
-      needChoice: 'Touchez d\'abord « Oui » ou « Non ».',
+      nameLabel: 'Votre prénom et nom <b>*</b> <small>(obligatoire)</small>', namePh: 'Ex. : Mohamed Benali',
+      needName: 'Merci de remplir, s\'il vous plaît, votre nom et prénom.',
+      needChoice: 'Merci de choisir, s\'il vous plaît, « Oui » ou « Non ».',
       yes: 'Oui, avec plaisir', no: 'Non, malheureusement',
       msgPh: 'Un petit mot pour les mariés (facultatif)',
       send: 'Envoyer ma réponse', sending: 'Envoi…',
@@ -521,9 +522,9 @@
       maps: 'افتح الخريطة في Google Maps', waze: 'الطريق مع Waze',
       rsvpCaps: 'جاوبونا قبل 16 دجنبر', rsvpTitle: 'واش غادي تكونو معانا؟',
       oneEach: 'جواب واحد لكل شخص: كل واحد يجاوب على راسو.',
-      nameLabel: 'الاسم والنسب <b>*</b>', namePh: 'مثلا: محمد بنعلي',
-      needName: 'كتبو أولا الاسم والنسب فالخانة اللي الفوق.',
-      needChoice: 'اختارو أولا «إيه» ولا «لا».',
+      nameLabel: 'الاسم والنسب <b>*</b> <small>(ضروري)</small>', namePh: 'مثلا: محمد بنعلي',
+      needName: 'عافاكم، كتبو الاسم والنسب ديالكم.',
+      needChoice: 'عافاكم، اختارو «إيه» ولا «لا».',
       yes: 'إيه، إن شاء الله', no: 'لا، سمحو لينا',
       msgPh: 'كلمة صغيرة للعرسان (إلا بغيتو)',
       send: 'صيفط الجواب', sending: 'كيتصيفط…',
