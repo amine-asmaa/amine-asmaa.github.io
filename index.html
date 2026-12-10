@@ -216,7 +216,15 @@
     width: 100%; border: none; border-bottom: 1px solid var(--line); background: transparent;
     font-family: inherit; font-size: 18px; color: var(--ink); padding: 8px 2px; outline: none; border-radius: 0;
   }
-  input[type=text]:focus, textarea:focus { border-bottom-color: var(--gold); }
+  input[type=text] {
+    border: 1px solid var(--gold); background: #fff; padding: 12px 14px; margin-top: 6px;
+    font-size: 19px; -webkit-appearance: none; appearance: none;
+  }
+  input[type=text]:focus { box-shadow: 0 0 0 3px rgba(163, 130, 63, .25); }
+  textarea:focus { border-bottom-color: var(--gold); }
+  .field b { color: #b3261e; font-weight: 600; }
+  .missing, .choices.missing .choice { border-color: #b3261e !important; box-shadow: 0 0 0 3px rgba(179, 38, 30, .18); }
+  .need { color: #b3261e; font-size: 17px; line-height: 1.45; margin: 10px 0 4px; font-weight: 600; text-wrap: balance; }
   textarea { min-height: 76px; resize: vertical; margin-top: 18px; }
   textarea::placeholder, input::placeholder { color: #9a9086; font-style: italic; }
   .choice {
@@ -237,7 +245,8 @@
     text-transform: uppercase; letter-spacing: .24em; font-size: 13px; font-weight: 600;
     transition: opacity .25s;
   }
-  .send:disabled { opacity: .3; cursor: default; }
+  .send.wait { opacity: .55; }
+  .send:disabled { opacity: .55; cursor: default; }
   .err { color: #9b2c1f; font-size: 16px; margin-top: 12px; }
   .thanks p { font-size: 19px; line-height: 1.55; color: var(--muted); text-wrap: balance; }
   .again { display: block; margin: 22px auto 0; background: none; border: none; border-bottom: 1px solid var(--line); color: var(--gold-dark); font-style: italic; font-size: 16px; cursor: pointer; }
@@ -427,12 +436,15 @@
     <p class="note" id="oneEach" data-t="oneEach" hidden>Une réponse par personne : chacun répond pour lui-même.</p>
     <label class="field" id="nameField" hidden>
       <span data-t="nameLabel">Votre prénom et nom</span>
-      <input type="text" id="nameInput" autocomplete="name" maxlength="80">
+      <input type="text" id="nameInput" autocomplete="name" autocapitalize="words" maxlength="80" data-tp="namePh" placeholder="Ex. : Mohamed Benali">
     </label>
-    <button class="choice" type="button" data-v="oui" aria-pressed="false"><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="yes">Oui, avec plaisir</span></button>
-    <button class="choice" type="button" data-v="non" aria-pressed="false"><svg aria-hidden="true"><use href="#no"/></svg><span data-t="no">Non, malheureusement</span></button>
+    <div class="choices" id="choices">
+      <button class="choice" type="button" data-v="oui" aria-pressed="false"><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="yes">Oui, avec plaisir</span></button>
+      <button class="choice" type="button" data-v="non" aria-pressed="false"><svg aria-hidden="true"><use href="#no"/></svg><span data-t="no">Non, malheureusement</span></button>
+    </div>
     <textarea id="msg" maxlength="500" data-tp="msgPh" placeholder="Un petit mot pour les mariés (facultatif)"></textarea>
-    <button class="send" type="button" id="send" disabled>Envoyer ma réponse</button>
+    <p class="need" id="need" role="alert" hidden></p>
+    <button class="send wait" type="button" id="send">Envoyer ma réponse</button>
     <p class="err" id="err" data-t="err" hidden>La connexion a échoué. Vérifiez votre connexion Internet et réessayez.</p>
   </section>
 
@@ -479,7 +491,9 @@
       maps: 'Ouvrir dans Google Maps', waze: 'Itinéraire avec Waze',
       rsvpCaps: 'Réponse avant le 16 décembre', rsvpTitle: 'Serez-vous des nôtres&nbsp;?',
       oneEach: 'Une réponse par personne : chacun répond pour lui-même.',
-      nameLabel: 'Votre prénom et nom',
+      nameLabel: 'Votre prénom et nom <b>*</b>', namePh: 'Ex. : Mohamed Benali',
+      needName: 'Écrivez d\'abord votre prénom et votre nom dans la case en haut.',
+      needChoice: 'Touchez d\'abord « Oui » ou « Non ».',
       yes: 'Oui, avec plaisir', no: 'Non, malheureusement',
       msgPh: 'Un petit mot pour les mariés (facultatif)',
       send: 'Envoyer ma réponse', sending: 'Envoi…',
@@ -507,7 +521,9 @@
       maps: 'افتح الخريطة في Google Maps', waze: 'الطريق مع Waze',
       rsvpCaps: 'جاوبونا قبل 16 دجنبر', rsvpTitle: 'واش غادي تكونو معانا؟',
       oneEach: 'جواب واحد لكل شخص: كل واحد يجاوب على راسو.',
-      nameLabel: 'الاسم والنسب',
+      nameLabel: 'الاسم والنسب <b>*</b>', namePh: 'مثلا: محمد بنعلي',
+      needName: 'كتبو أولا الاسم والنسب فالخانة اللي الفوق.',
+      needChoice: 'اختارو أولا «إيه» ولا «لا».',
       yes: 'إيه، إن شاء الله', no: 'لا، سمحو لينا',
       msgPh: 'كلمة صغيرة للعرسان (إلا بغيتو)',
       send: 'صيفط الجواب', sending: 'كيتصيفط…',
@@ -559,6 +575,7 @@
     if (guest) $('guestEnv').textContent = guest; else $('guestEnv').innerHTML = t.envNames;
     each('.lang button', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
     $('send').textContent = sending ? t.sending : t.send;
+    showNeed();
     if (answered) showThanks(answered.n, answered.c);
   }
 
@@ -655,13 +672,59 @@
 
   function firstName(n) { return (n || '').split(' ')[0]; }
   function currentName() { return guest || $('nameInput').value.replace(/\s+/g, ' ').trim(); }
-  function refresh() { $('send').disabled = sending || !(choice && currentName().length >= 2); }
+  var needShown = null;         // 'name' | 'choice' quand un message d'aide est affiché
+  function ready() { return !!choice && currentName().length >= 2; }
+  function refresh() {
+    var okName = currentName().length >= 2;
+    $('send').disabled = sending;
+    $('send').classList.toggle('wait', !ready());
+    if (okName) $('nameInput').classList.remove('missing');
+    if (choice) $('choices').classList.remove('missing');
+    if ((needShown === 'name' && okName) || (needShown === 'choice' && choice)) needShown = null;
+    showNeed();
+  }
+  function showNeed() {
+    var t = T[lang], need = $('need');
+    need.hidden = !needShown;
+    if (!needShown) return;
+    need.textContent = needShown === 'name' ? t.needName : t.needChoice;
+    var after = needShown === 'name' ? $('nameField') : $('choices');   // message juste sous la case concernée
+    if (after.nextSibling !== need) after.parentNode.insertBefore(need, after.nextSibling);
+  }
   function press(v) { each('.choice', function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-v') === v ? 'true' : 'false'); }); }
 
   each('.choice', function (b) {
     b.addEventListener('click', function () { choice = b.getAttribute('data-v'); press(choice); refresh(); });
   });
-  $('nameInput').addEventListener('input', refresh);
+  ['input', 'change', 'keyup', 'blur', 'compositionend', 'paste'].forEach(function (ev) {
+    $('nameInput').addEventListener(ev, function () { setTimeout(refresh, 0); });
+  });
+
+  // Envoi : fetch, sinon formulaire caché (vieux navigateurs)
+  function post(body) {
+    if (window.fetch) {
+      return new Promise(function (resolve, reject) {
+        var done = false;
+        var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('délai')); } }, 20000);
+        fetch(FORM, { method: 'POST', mode: 'no-cors', body: body })
+          .then(function () { if (!done) { done = true; clearTimeout(timer); resolve(); } })
+          .catch(function (e) { if (!done) { done = true; clearTimeout(timer); reject(e); } });
+      });
+    }
+    return new Promise(function (resolve) {
+      var name = 'envoi' + Date.now();
+      var frame = document.createElement('iframe');
+      frame.name = name; frame.style.display = 'none';
+      var form = document.createElement('form');
+      form.action = FORM; form.method = 'POST'; form.target = name; form.style.display = 'none';
+      body.forEach(function (v, k) {
+        var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i);
+      });
+      document.body.appendChild(frame); document.body.appendChild(form);
+      form.submit();
+      setTimeout(resolve, 1500);
+    });
+  }
 
   function showThanks(name, c) {
     var t = T[lang];
@@ -691,8 +754,25 @@
   }
 
   $('send').addEventListener('click', function () {
+    if (sending) return;
     var name = currentName();
-    if (!choice || !name || sending) return;
+    if (name.length < 2) {
+      needShown = 'name';
+      showNeed();
+      $('nameInput').classList.add('missing');
+      $('nameInput').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(function () { $('nameInput').focus(); }, reduced ? 0 : 400);
+      return;
+    }
+    if (!choice) {
+      needShown = 'choice';
+      showNeed();
+      $('choices').classList.add('missing');
+      $('choices').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    needShown = null;
+    showNeed();
     sending = true;
     $('send').disabled = true;
     $('send').textContent = T[lang].sending;
@@ -702,7 +782,7 @@
     body.append(ENTRY.presence, VALUE[choice]);
     var msg = $('msg').value.trim();
     if (msg) body.append(ENTRY.mot, msg);
-    fetch(FORM, { method: 'POST', mode: 'no-cors', body: body })
+    post(body)
       .then(function () {
         sending = false;
         try { localStorage.setItem(STORE, JSON.stringify({ n: name, c: choice })); } catch (e) {}
