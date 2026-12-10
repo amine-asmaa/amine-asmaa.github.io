@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Asmaa &amp; Amine · 20 décembre 2026</title>
-<meta name="description" content="La famille Zaki et la famille Louguit ont le plaisir de vous convier au mariage de leurs enfants, le dimanche 20 décembre 2026 au Palais Inès, Casablanca.">
+<title>Amine &amp; Asmaa · 20 décembre 2026</title>
+<meta name="description" content="La famille Louguit et la famille Zaki ont le plaisir de vous convier au mariage de leurs enfants, le dimanche 20 décembre 2026 au Palais Inès, Casablanca.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f4efe4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Asmaa &amp; Amine · Invitation au mariage">
+<meta property="og:title" content="Amine &amp; Asmaa · Invitation au mariage">
 <meta property="og:description" content="Dimanche 20 décembre 2026 · Palais Inès, Casablanca">
-<meta property="og:image" content="https://asmaa-amine.github.io/apercu.jpg">
-<meta property="og:url" content="https://asmaa-amine.github.io/">
+<meta property="og:image" content="https://amine-asmaa.github.io/apercu.jpg">
+<meta property="og:url" content="https://amine-asmaa.github.io/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,8 @@
     --ink: #262320;
     --muted: #5f5850;
     --line: #dccfb4;
+    --yes: #4c7a47;
+    --no: #a24a3b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--cream); }
@@ -48,10 +50,20 @@
 
   .caps { text-transform: uppercase; letter-spacing: .24em; font-size: 12px; font-weight: 600; color: var(--gold-dark); }
   .script { font-family: 'Pinyon Script', cursive; font-weight: 400; }
-  .ornament { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); font-size: 11px; }
+  .ornament { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--gold); font-size: 11px; direction: ltr; }
   .ornament span { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
   .ornament span + i + span, .ornament span:last-child { background: linear-gradient(90deg, var(--gold), transparent); }
   .ornament i { font-style: normal; }
+
+  /* ---------- Choix de la langue ---------- */
+  .lang {
+    position: absolute; z-index: 30; top: calc(12px + env(safe-area-inset-top)); right: 12px;
+    display: flex; border: 1px solid var(--gold); border-radius: 999px; overflow: hidden;
+    background: rgba(251, 248, 242, .94); direction: ltr;
+  }
+  .lang button { border: none; background: none; cursor: pointer; padding: 7px 14px; font-size: 15px; line-height: 1.3; color: var(--gold-dark); -webkit-tap-highlight-color: transparent; }
+  .lang button[lang="ar"] { font-family: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', serif; font-size: 16px; }
+  .lang button[aria-pressed="true"] { background: linear-gradient(135deg, #b8955a, #94743a); color: #fffaf0; }
 
   /* ---------- Cartes : double cadre doré ---------- */
   .card {
@@ -73,7 +85,7 @@
   #enveloppe {
     min-height: 100vh; min-height: 100dvh;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
-    padding: 28px 18px 40px;
+    padding: 64px 18px 40px;
     transition: opacity .8s ease;
   }
   #enveloppe.leaving { opacity: 0; }
@@ -85,7 +97,7 @@
     position: relative; width: min(88vw, 380px); aspect-ratio: 3 / 2;
     perspective: 1400px; cursor: pointer; border: none; background: none;
     -webkit-tap-highlight-color: transparent;
-    margin-top: 40px;
+    margin-top: 40px; direction: ltr;
   }
   .env-back { position: absolute; inset: 0; background: #e6d9bf; border-radius: 4px; box-shadow: 0 28px 44px -22px rgba(90, 65, 20, .55); }
   .env-letter {
@@ -140,7 +152,7 @@
   #enveloppe.opened .env-head, #enveloppe.opened .hint { opacity: 0; }
 
   /* ---------- Écran 2 : l'invitation ---------- */
-  #invitation { max-width: 480px; margin: 0 auto; padding: 26px 16px 50px; }
+  #invitation { max-width: 480px; margin: 0 auto; padding: 66px 16px 120px; }
   #invitation > * + * { margin-top: 24px; }
 
   .arch { border-radius: 50% 50% 0 0 / 150px 150px 0 0; padding-top: 84px; }
@@ -197,8 +209,9 @@
   .btn svg { width: 18px; height: 18px; flex: none; }
 
   /* ---------- Réponse ---------- */
-  .field { display: block; text-align: left; margin-bottom: 8px; }
-  .field span { display: block; font-size: 15px; color: var(--muted); font-style: italic; }
+  .note { font-size: 16.5px; color: var(--gold-dark); line-height: 1.45; margin: -4px 0 16px; text-wrap: balance; }
+  .field { display: block; text-align: start; margin-bottom: 8px; }
+  .field span { display: block; font-size: 16.5px; color: var(--muted); font-style: italic; }
   input[type=text], textarea {
     width: 100%; border: none; border-bottom: 1px solid var(--line); background: transparent;
     font-family: inherit; font-size: 18px; color: var(--ink); padding: 8px 2px; outline: none; border-radius: 0;
@@ -207,12 +220,17 @@
   textarea { min-height: 76px; resize: vertical; margin-top: 18px; }
   textarea::placeholder, input::placeholder { color: #9a9086; font-style: italic; }
   .choice {
-    display: block; width: 100%; padding: 15px 12px; margin: 10px 0 0;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 15px 12px; margin: 10px 0 0;
     border: 1px solid var(--gold); background: transparent; cursor: pointer;
     font-size: 19px; letter-spacing: .03em; transition: background .25s, color .25s;
     -webkit-tap-highlight-color: transparent;
   }
+  .choice svg { width: 22px; height: 22px; flex: none; }
+  .choice[data-v="oui"] svg { color: var(--yes); }
+  .choice[data-v="non"] svg { color: var(--no); }
   .choice[aria-pressed="true"] { background: linear-gradient(135deg, #b8955a, #94743a); color: #fffaf0; border-color: #8a6b33; }
+  .choice[aria-pressed="true"] svg { color: #fffaf0; }
   .send {
     margin-top: 22px; width: 100%; padding: 16px; border: none; cursor: pointer;
     background: var(--ink); color: var(--paper);
@@ -222,10 +240,27 @@
   .send:disabled { opacity: .3; cursor: default; }
   .err { color: #9b2c1f; font-size: 16px; margin-top: 12px; }
   .thanks p { font-size: 19px; line-height: 1.55; color: var(--muted); text-wrap: balance; }
-  .again { margin-top: 22px; background: none; border: none; border-bottom: 1px solid var(--line); color: var(--gold-dark); font-style: italic; font-size: 16px; cursor: pointer; }
+  .again { display: block; margin: 22px auto 0; background: none; border: none; border-bottom: 1px solid var(--line); color: var(--gold-dark); font-style: italic; font-size: 16px; cursor: pointer; }
+  .again + .again { margin-top: 14px; }
   .foot { text-align: center; padding-top: 6px; }
   .foot .script { font-size: 30px; color: var(--gold); }
   .foot .caps { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ---------- Bouton « Répondre » toujours visible ---------- */
+  .to-rsvp {
+    position: fixed; z-index: 40; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 8px; white-space: nowrap;
+    padding: 13px 24px; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(135deg, #b8955a, #94743a); color: #fffaf0; border: 1px solid #8a6b33;
+    box-shadow: 0 12px 26px -8px rgba(90, 60, 15, .65);
+    font-size: 18px; letter-spacing: .03em;
+    transition: opacity .45s ease, transform .45s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .to-rsvp svg { width: 20px; height: 20px; animation: bob 1.6s ease-in-out infinite; }
+  .to-rsvp.off { opacity: 0; transform: translate(-50%, 24px); pointer-events: none; }
+  @keyframes bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
 
   /* ---------- Pétales dorés ---------- */
   .petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
@@ -244,12 +279,49 @@
   .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; transition-delay: calc(var(--i, 0) * 130ms); }
   .shown .reveal { opacity: 1; transform: none; }
 
+  /* ---------- Version arabe ---------- */
+  html[lang="ar"] body { font-family: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', serif; }
+  html[lang="ar"] * { letter-spacing: 0 !important; text-transform: none !important; font-style: normal !important; }
+  html[lang="ar"] ::placeholder { font-style: normal; }
+  html[lang="ar"] .script { font-family: 'Aref Ruqaa', 'Amiri', serif; font-weight: 700; }
+  html[lang="ar"] .caps { font-size: 15px; font-weight: 700; }
+  html[lang="ar"] .env-head .pour { font-size: 19px; }
+  html[lang="ar"] .env-head .guest { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(30px, 8.6vw, 40px); }
+  html[lang="ar"] .env-letter .script { font-size: clamp(24px, 7.2vw, 31px); }
+  html[lang="ar"] .env-letter .caps { font-size: 11px; }
+  html[lang="ar"] .hint { font-size: 18px; }
+  html[lang="ar"] .families { font-size: clamp(18px, 5.2vw, 21px); font-weight: 700; line-height: 1.9; }
+  html[lang="ar"] .families .amp { font-size: 19px; }
+  html[lang="ar"] .convie { font-size: clamp(17px, 4.9vw, 19px); line-height: 1.85; }
+  html[lang="ar"] .names { font-size: clamp(40px, 11.6vw, 58px); line-height: 1.5; margin-bottom: 18px; }
+  html[lang="ar"] .names span { font-size: .7em; margin: 0 .2em; }
+  html[lang="ar"] .date { font-size: clamp(18px, 5.2vw, 21px); font-weight: 700; }
+  html[lang="ar"] .date strong { font-weight: 400; }
+  html[lang="ar"] .year { font-size: 18px; }
+  html[lang="ar"] .place { font-size: clamp(17px, 4.9vw, 19px); line-height: 1.9; }
+  html[lang="ar"] .place b { font-weight: 700; }
+  html[lang="ar"] .ps { font-size: 17.5px; line-height: 1.8; }
+  html[lang="ar"] .gift { font-size: clamp(24px, 7vw, 29px); line-height: 1.6; }
+  html[lang="ar"] .countdown h2, html[lang="ar"] .lieu h2, html[lang="ar"] .rsvp h2, html[lang="ar"] .thanks h2 { font-size: clamp(28px, 8vw, 36px); line-height: 1.6; }
+  html[lang="ar"] .box small { font-size: 14px; font-weight: 700; }
+  html[lang="ar"] .lieu .venue { font-size: 19px; font-weight: 700; }
+  html[lang="ar"] .lieu .street { font-size: 18px; }
+  html[lang="ar"] .btn { font-size: 18px; }
+  html[lang="ar"] .note { font-size: 18px; line-height: 1.7; }
+  html[lang="ar"] .field span { font-size: 17px; }
+  html[lang="ar"] input[type=text], html[lang="ar"] textarea { font-size: 19px; }
+  html[lang="ar"] .choice { font-size: 21px; }
+  html[lang="ar"] .send { font-size: 18px; font-weight: 700; }
+  html[lang="ar"] .thanks p { font-size: 20px; line-height: 1.75; }
+  html[lang="ar"] .again { font-size: 18px; }
+  html[lang="ar"] .to-rsvp { font-size: 19px; font-weight: 700; }
+
   @media (max-width: 400px) {
     .arch { border-radius: 50% 50% 0 0 / 128px 128px 0 0; padding-top: 74px; }
     .arch::before { border-radius: 50% 50% 0 0 / 121px 121px 0 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .seal { animation: none; }
+    .seal, .to-rsvp svg { animation: none; }
     .reveal, #enveloppe, .env-letter, .env-flap { transition: none; }
     .petals { display: none; }
   }
@@ -270,22 +342,30 @@
   </symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></symbol>
   <symbol id="nav" viewBox="0 0 24 24"><path fill="currentColor" d="M21 3 3 10.5l7.2 2.3L12.5 20 21 3Z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.5l5 5L19.5 7"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
 </svg>
+
+<nav class="lang" aria-label="Langue / اللغة">
+  <button type="button" data-l="fr" lang="fr" aria-pressed="true">Français</button>
+  <button type="button" data-l="ar" lang="ar" aria-pressed="false">العربية</button>
+</nav>
 
 <section id="enveloppe" aria-label="Enveloppe">
   <div class="env-head">
-    <p class="caps">Invitation</p>
+    <p class="caps" id="envCaps">Invitation au mariage</p>
     <p class="pour" id="pour" hidden>pour</p>
-    <p class="guest script" id="guestEnv" hidden></p>
+    <p class="guest script" id="guestEnv">Amine &amp; Asmaa</p>
   </div>
-  <button class="env" id="openBtn" aria-label="Ouvrir l'invitation">
+  <button class="env" id="openBtn" type="button" aria-label="Ouvrir l'invitation">
     <span class="env-back"></span>
-    <span class="env-letter"><span class="script">Asmaa &amp; Amine</span><span class="caps">20 · 12 · 2026</span></span>
+    <span class="env-letter"><span class="script" data-t="envNames">Amine &amp; Asmaa</span><span class="caps">20 · 12 · 2026</span></span>
     <span class="env-front"></span>
     <span class="env-flap"></span>
     <span class="seal"><span>A&amp;A</span></span>
   </button>
-  <p class="hint">Touchez l'enveloppe pour l'ouvrir</p>
+  <p class="hint" data-t="hint">Touchez l'enveloppe pour l'ouvrir</p>
 </section>
 
 <main id="invitation" hidden>
@@ -300,96 +380,204 @@
     </svg>
     <p class="bismillah reveal" style="--i:1" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
     <div class="ornament reveal" style="--i:2"><span></span><i>◇</i><span></span></div>
-    <p class="families reveal" style="--i:3">La famille Zaki<br><span class="amp">&amp;</span><br>La famille Louguit</p>
-    <p class="convie reveal" style="--i:4">Ont le plaisir de vous convier<br>au mariage de leurs enfants</p>
-    <h1 class="names script reveal" style="--i:5">Asmaa <span>&amp;</span> Amine</h1>
-    <div class="date reveal" style="--i:6"><span>Dimanche</span><strong>20</strong><span>Décembre</span></div>
-    <p class="year reveal" style="--i:7">2026</p>
-    <p class="place reveal" style="--i:8"><b>À partir de 15h</b><br><b>Palais Inès</b><br><span class="addr">Rond-point Azbane, Casablanca</span></p>
+    <p class="families reveal" style="--i:3" data-t="families">La famille Louguit<br><span class="amp">&amp;</span><br>La famille Zaki</p>
+    <p class="convie reveal" style="--i:4" data-t="convie">Ont le plaisir de vous convier<br>au mariage de leurs enfants</p>
+    <h1 class="names script reveal" style="--i:5" data-t="names">Amine <span>&amp;</span> Asmaa</h1>
+    <div class="date reveal" style="--i:6"><span data-t="dDay">Dimanche</span><strong>20</strong><span data-t="dMonth">Décembre</span></div>
+    <p class="year reveal" style="--i:7" dir="ltr">2026</p>
+    <p class="place reveal" style="--i:8" data-t="place"><b>À partir de 15h</b><br><b>Palais Inès</b><br><span class="addr">Rond-point Azbane, Casablanca</span></p>
     <div class="ornament end reveal" style="--i:9"><span></span><i>◆</i><span></span></div>
-    <p class="ps reveal" style="--i:9"><b>PS :</b> <em>Nous avons fait le choix d'une célébration entre adultes et vous remercions de votre compréhension.</em></p>
-    <p class="gift script reveal" style="--i:10">Votre présence sera notre plus beau cadeau</p>
+    <p class="ps reveal" style="--i:9" data-t="ps"><b>PS :</b> <em>Nous avons fait le choix d'une célébration entre adultes et vous remercions de votre compréhension.</em></p>
+    <p class="gift script reveal" style="--i:10" data-t="gift">Votre présence sera notre plus beau cadeau</p>
     <svg class="corner l" aria-hidden="true"><use href="#corner"/></svg>
     <svg class="corner r" aria-hidden="true"><use href="#corner"/></svg>
   </article>
 
-  <section class="card countdown reveal" style="--i:11" id="countdownCard" aria-label="Compte à rebours">
-    <p class="caps">Le grand jour approche</p>
-    <h2 class="script">Plus que…</h2>
+  <section class="card countdown reveal" style="--i:11" id="countdownCard">
+    <p class="caps" data-t="cdCaps">Le grand jour approche</p>
+    <h2 class="script" data-t="cdTitle">Plus que…</h2>
     <div class="boxes">
-      <div class="box"><b id="cdD">–</b><small>Jours</small></div>
-      <div class="box"><b id="cdH">–</b><small>Heures</small></div>
-      <div class="box"><b id="cdM">–</b><small>Minutes</small></div>
-      <div class="box"><b id="cdS">–</b><small>Secondes</small></div>
+      <div class="box"><b id="cdD">–</b><small data-t="cdD">Jours</small></div>
+      <div class="box"><b id="cdH">–</b><small data-t="cdH">Heures</small></div>
+      <div class="box"><b id="cdM">–</b><small data-t="cdM">Minutes</small></div>
+      <div class="box"><b id="cdS">–</b><small data-t="cdS">Secondes</small></div>
     </div>
   </section>
 
-  <section class="card lieu reveal" style="--i:12" aria-label="Le lieu">
-    <p class="caps">Dimanche 20 décembre · 15h</p>
-    <h2 class="script">Le lieu</h2>
-    <p class="venue">Palais Inès</p>
-    <p class="street">Boulevard d'Azbane, Casablanca</p>
+  <section class="card lieu reveal" style="--i:12">
+    <p class="caps" data-t="lieuCaps">Dimanche 20 décembre · 15h</p>
+    <h2 class="script" data-t="lieuTitle">Le lieu</h2>
+    <p class="venue" data-t="venue">Palais Inès</p>
+    <p class="street" data-t="street">Boulevard d'Azbane, Casablanca</p>
     <div class="map">
-      <iframe title="Plan : Palais Inès, Casablanca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      <iframe title="Palais Inès, Casablanca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://maps.google.com/maps?q=33.5290669,-7.6653912&amp;z=16&amp;hl=fr&amp;output=embed"></iframe>
-      <a href="https://maps.google.com/?cid=13818672586656631037" target="_blank" rel="noopener" aria-label="Ouvrir le Palais Inès dans Google Maps"></a>
+      <a href="https://maps.google.com/?cid=13818672586656631037" target="_blank" rel="noopener" aria-label="Google Maps : Palais Inès"></a>
       <span class="pinlabel">Palais Inès</span>
     </div>
     <div class="btns">
-      <a class="btn gold" href="https://maps.google.com/?cid=13818672586656631037" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg>Ouvrir dans Google Maps</a>
-      <a class="btn" href="https://waze.com/ul?ll=33.5290669,-7.6653912&amp;navigate=yes&amp;zoom=17" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#nav"/></svg>Itinéraire avec Waze</a>
+      <a class="btn gold" href="https://maps.google.com/?cid=13818672586656631037" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg><span data-t="maps">Ouvrir dans Google Maps</span></a>
+      <a class="btn" href="https://waze.com/ul?ll=33.5290669,-7.6653912&amp;navigate=yes&amp;zoom=17" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#nav"/></svg><span data-t="waze">Itinéraire avec Waze</span></a>
     </div>
   </section>
 
-  <section class="card rsvp reveal" style="--i:13" id="rsvp" aria-label="Votre réponse">
-    <p class="caps">Réponse avant le 16 décembre</p>
-    <h2 class="script">Serez-vous des nôtres&nbsp;?</h2>
+  <section class="card rsvp reveal" style="--i:13" id="rsvp">
+    <p class="caps" data-t="rsvpCaps">Réponse avant le 16 décembre</p>
+    <h2 class="script" data-t="rsvpTitle">Serez-vous des nôtres&nbsp;?</h2>
+    <p class="note" id="oneEach" data-t="oneEach" hidden>Une réponse par personne : chacun répond pour lui-même.</p>
     <label class="field" id="nameField" hidden>
-      <span>Votre nom et prénom</span>
+      <span data-t="nameLabel">Votre prénom et nom</span>
       <input type="text" id="nameInput" autocomplete="name" maxlength="80">
     </label>
-    <button class="choice" data-v="oui" aria-pressed="false">Oui, avec plaisir</button>
-    <button class="choice" data-v="non" aria-pressed="false">Non, malheureusement</button>
-    <textarea id="msg" maxlength="500" placeholder="Un petit mot pour les mariés (facultatif)"></textarea>
-    <button class="send" id="send" disabled>Envoyer ma réponse</button>
-    <p class="err" id="err" hidden>La connexion a échoué. Vérifiez votre connexion Internet et réessayez.</p>
+    <button class="choice" type="button" data-v="oui" aria-pressed="false"><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="yes">Oui, avec plaisir</span></button>
+    <button class="choice" type="button" data-v="non" aria-pressed="false"><svg aria-hidden="true"><use href="#no"/></svg><span data-t="no">Non, malheureusement</span></button>
+    <textarea id="msg" maxlength="500" data-tp="msgPh" placeholder="Un petit mot pour les mariés (facultatif)"></textarea>
+    <button class="send" type="button" id="send" disabled>Envoyer ma réponse</button>
+    <p class="err" id="err" data-t="err" hidden>La connexion a échoué. Vérifiez votre connexion Internet et réessayez.</p>
   </section>
 
   <section class="card thanks" id="thanks" hidden aria-live="polite">
-    <p class="caps">Réponse bien reçue</p>
+    <p class="caps" data-t="thanksCaps">Réponse bien reçue</p>
     <h2 class="script" id="thanksTitle"></h2>
     <p id="thanksText"></p>
-    <button class="again" id="again">Modifier ma réponse</button>
+    <button class="again" type="button" id="again" data-t="again">Modifier ma réponse</button>
+    <button class="again" type="button" id="another" data-t="another" hidden>Répondre pour une autre personne</button>
   </section>
 
   <footer class="foot reveal" style="--i:14">
-    <p class="script">Asmaa &amp; Amine</p>
-    <p class="caps">20 · 12 · 2026</p>
+    <p class="script" data-t="footNames">Amine &amp; Asmaa</p>
+    <p class="caps" dir="ltr">20 · 12 · 2026</p>
   </footer>
 </main>
 
+<button class="to-rsvp off" type="button" id="toRsvp"><span data-t="toRsvp">Répondre à l'invitation</span><svg aria-hidden="true"><use href="#down"/></svg></button>
+
 <script>
 (function () {
-  // Les réponses partent en arrière-plan dans le formulaire « Mariage Asmaa & Amine - confirmations ».
+  // Les réponses partent en arrière-plan dans le formulaire Google « Mariage … - confirmations ».
   var FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSdHDNpeGM0XUjVWivam0XEALuERRgyA6OdVIjpYVQbEDz8lLw/formResponse';
   var ENTRY = { nom: 'entry.334060791', presence: 'entry.1423925109', mot: 'entry.1239146991' };
-  var VALUE = { oui: 'Oui, avec plaisir', non: 'Non, malheureusement' };
-  var STORE = 'mariage-asmaa-amine';
+  var VALUE = { oui: 'Oui, avec plaisir', non: 'Non, malheureusement' }; // valeurs exactes du formulaire : ne pas traduire
+  var STORE = 'mariage-amine-asmaa';
   var WEDDING = new Date('2026-12-20T15:00:00+01:00');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var T = {
+    fr: {
+      title: 'Amine & Asmaa · 20 décembre 2026',
+      envCaps: 'Invitation', envCapsAll: 'Invitation au mariage', pour: 'pour', hint: 'Touchez l\'enveloppe pour l\'ouvrir', open: 'Ouvrir l\'invitation',
+      envNames: 'Amine &amp; Asmaa',
+      families: 'La famille Louguit<br><span class="amp">&amp;</span><br>La famille Zaki',
+      convie: 'Ont le plaisir de vous convier<br>au mariage de leurs enfants',
+      names: 'Amine <span>&amp;</span> Asmaa',
+      dDay: 'Dimanche', dMonth: 'Décembre',
+      place: '<b>À partir de 15h</b><br><b>Palais Inès</b><br><span class="addr">Rond-point Azbane, Casablanca</span>',
+      ps: '<b>PS :</b> <em>Nous avons fait le choix d\'une célébration entre adultes et vous remercions de votre compréhension.</em>',
+      gift: 'Votre présence sera notre plus beau cadeau',
+      cdCaps: 'Le grand jour approche', cdTitle: 'Plus que…', cdD: 'Jours', cdH: 'Heures', cdM: 'Minutes', cdS: 'Secondes',
+      lieuCaps: 'Dimanche 20 décembre · 15h', lieuTitle: 'Le lieu', venue: 'Palais Inès', street: 'Boulevard d\'Azbane, Casablanca',
+      maps: 'Ouvrir dans Google Maps', waze: 'Itinéraire avec Waze',
+      rsvpCaps: 'Réponse avant le 16 décembre', rsvpTitle: 'Serez-vous des nôtres&nbsp;?',
+      oneEach: 'Une réponse par personne : chacun répond pour lui-même.',
+      nameLabel: 'Votre prénom et nom',
+      yes: 'Oui, avec plaisir', no: 'Non, malheureusement',
+      msgPh: 'Un petit mot pour les mariés (facultatif)',
+      send: 'Envoyer ma réponse', sending: 'Envoi…',
+      err: 'La connexion a échoué. Vérifiez votre connexion Internet et réessayez.',
+      thanksCaps: 'Réponse bien reçue',
+      thYes: 'Merci {p} !', thYesText: 'Votre présence est bien notée. Nous avons hâte de célébrer ce beau jour avec vous, le dimanche 20 décembre.',
+      thNo: 'Merci {p}', thNoText: 'Merci de nous avoir prévenus. Vous nous manquerez, et vous serez dans nos pensées ce jour-là.',
+      again: 'Modifier ma réponse', another: 'Répondre pour une autre personne',
+      toRsvp: 'Répondre à l\'invitation',
+      footNames: 'Amine &amp; Asmaa'
+    },
+    ar: {
+      title: 'أمين و أسماء · 20 دجنبر 2026',
+      envCaps: 'دعوة', envCapsAll: 'دعوة لحفل زفاف', pour: 'موجهة إلى', hint: 'اضغط على الظرف باش تفتح الدعوة', open: 'افتح الدعوة',
+      envNames: 'أمين و أسماء',
+      families: 'عائلة لوكيت<br><span class="amp">و</span><br>عائلة زكي',
+      convie: 'تتشرفان بدعوتكم لحضور<br>حفل زفاف ابنيهما',
+      names: 'أمين <span>و</span> أسماء',
+      dDay: 'الأحد', dMonth: 'دجنبر',
+      place: '<b>ابتداءً من الساعة الثالثة بعد الزوال</b><br><b>قصر إيناس</b><br><span class="addr">مدارة أزبان، الدار البيضاء</span>',
+      ps: '<b>ملاحظة:</b> <em>اخترنا أن يكون الحفل خاصاً بالكبار، ونشكركم على تفهمكم.</em>',
+      gift: 'حضوركم هو أجمل هدية لينا',
+      cdCaps: 'النهار الكبير قرّب', cdTitle: 'باقي…', cdD: 'أيام', cdH: 'ساعات', cdM: 'دقائق', cdS: 'ثواني',
+      lieuCaps: 'الأحد 20 دجنبر · الساعة 3 ديال العشية', lieuTitle: 'المكان', venue: 'قصر إيناس', street: 'شارع أزبان، الدار البيضاء',
+      maps: 'افتح الخريطة في Google Maps', waze: 'الطريق مع Waze',
+      rsvpCaps: 'جاوبونا قبل 16 دجنبر', rsvpTitle: 'واش غادي تكونو معانا؟',
+      oneEach: 'جواب واحد لكل شخص: كل واحد يجاوب على راسو.',
+      nameLabel: 'الاسم والنسب',
+      yes: 'إيه، إن شاء الله', no: 'لا، سمحو لينا',
+      msgPh: 'كلمة صغيرة للعرسان (إلا بغيتو)',
+      send: 'صيفط الجواب', sending: 'كيتصيفط…',
+      err: 'ماوصلش الجواب. تأكدو من الأنترنيت وعاودو جربو.',
+      thanksCaps: 'وصلنا الجواب ديالكم',
+      thYes: 'شكرا {p}!', thYesText: 'فرحتونا بزاف! كنتسناوكم نهار الأحد 20 دجنبر إن شاء الله.',
+      thNo: 'شكرا {p}', thNoText: 'شكرا حيت علمتونا. غادي توحشونا، وغادي تكونو فبالنا داك النهار.',
+      again: 'تبديل الجواب', another: 'جواب لشخص آخر',
+      toRsvp: 'جاوبونا هنا',
+      footNames: 'أمين و أسماء'
+    }
+  };
 
   var $ = function (id) { return document.getElementById(id); };
   var each = function (sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
   var params = new URLSearchParams(location.search);
   var guest = (params.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
   var choice = null;
+  var sending = false;
+  var answered = null;          // { n: nom, c: 'oui' | 'non' } une fois la réponse envoyée
+  var invitationShown = false;
 
-  if (guest) {
-    $('pour').hidden = false;
-    $('guestEnv').hidden = false;
-    $('guestEnv').textContent = guest;
-  } else {
+  // ---------- Langue ----------
+  var lang = params.get('l');
+  if (lang !== 'fr' && lang !== 'ar') { try { lang = localStorage.getItem(STORE + '-langue'); } catch (e) {} }
+  if (lang !== 'fr' && lang !== 'ar') lang = /^ar\b/i.test(navigator.language || '') ? 'ar' : 'fr';
+
+  function loadArabicFont() {
+    if ($('amiri')) return;
+    var l = document.createElement('link');
+    l.id = 'amiri'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap';
+    document.head.appendChild(l);
+  }
+
+  function applyLang(l) {
+    lang = l;
+    var t = T[l];
+    if (l === 'ar') loadArabicFont();
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.title = t.title;
+    each('[data-t]', function (el) { el.innerHTML = t[el.getAttribute('data-t')]; });
+    each('[data-tp]', function (el) { el.placeholder = t[el.getAttribute('data-tp')]; });
+    $('openBtn').setAttribute('aria-label', t.open);
+    $('envCaps').textContent = guest ? t.envCaps : t.envCapsAll;
+    $('pour').textContent = t.pour;
+    $('pour').hidden = !guest;
+    if (guest) $('guestEnv').textContent = guest; else $('guestEnv').innerHTML = t.envNames;
+    each('.lang button', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-l') === l ? 'true' : 'false'); });
+    $('send').textContent = sending ? t.sending : t.send;
+    if (answered) showThanks(answered.n, answered.c);
+  }
+
+  each('.lang button', function (b) {
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-l');
+      try { localStorage.setItem(STORE + '-langue', l); } catch (e) {}
+      if (history.replaceState) {
+        var p = new URLSearchParams(location.search);
+        p.set('l', l);
+        history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+      }
+      applyLang(l);
+    });
+  });
+
+  if (!guest) {
     $('nameField').hidden = false;
+    $('oneEach').hidden = false;
   }
 
   // Pétales dorés
@@ -427,13 +615,29 @@
   tick();
   setInterval(tick, 1000);
 
+  // Bouton « Répondre » : visible tant que la carte de réponse n'est pas à l'écran
+  var seen = { rsvp: false, thanks: false };
+  function updateFab() {
+    $('toRsvp').classList.toggle('off', !invitationShown || !!answered || seen.rsvp || seen.thanks);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { seen[e.target.id] = e.isIntersecting; });
+      updateFab();
+    }, { rootMargin: '0px 0px -30% 0px' });
+    io.observe($('rsvp'));
+    io.observe($('thanks'));
+  }
+  $('toRsvp').addEventListener('click', function () {
+    $('rsvp').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+
   // Ouverture de l'enveloppe
   var opened = false;
   $('openBtn').addEventListener('click', function () {
     if (opened) return;
     opened = true;
-    var env = $('openBtn');
-    env.classList.add('open');
+    $('openBtn').classList.add('open');
     $('enveloppe').classList.add('opened');
     var wait = reduced ? 0 : 2300;
     setTimeout(function () { $('enveloppe').classList.add('leaving'); }, wait);
@@ -444,13 +648,14 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () {
         $('invitation').classList.add('shown');
         petals(30);
+        setTimeout(function () { invitationShown = true; updateFab(); }, reduced ? 0 : 1200);
       }); });
     }, wait + (reduced ? 0 : 800));
   });
 
   function firstName(n) { return (n || '').split(' ')[0]; }
   function currentName() { return guest || $('nameInput').value.replace(/\s+/g, ' ').trim(); }
-  function refresh() { $('send').disabled = !(choice && currentName()); }
+  function refresh() { $('send').disabled = sending || !(choice && currentName().length >= 2); }
   function press(v) { each('.choice', function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-v') === v ? 'true' : 'false'); }); }
 
   each('.choice', function (b) {
@@ -459,24 +664,38 @@
   $('nameInput').addEventListener('input', refresh);
 
   function showThanks(name, c) {
+    var t = T[lang];
     var p = firstName(name);
-    if (c === 'oui') {
-      $('thanksTitle').textContent = 'Merci ' + p + ' !';
-      $('thanksText').textContent = 'Votre présence est bien notée. Nous avons hâte de célébrer ce beau jour avec vous, le dimanche 20 décembre.';
-    } else {
-      $('thanksTitle').textContent = 'Merci ' + p;
-      $('thanksText').textContent = 'Merci de nous avoir prévenus. Vous nous manquerez, et vous serez dans nos pensées ce jour-là.';
-    }
+    answered = { n: name, c: c };
+    $('thanksTitle').textContent = (c === 'oui' ? t.thYes : t.thNo).replace('{p}', p);
+    $('thanksText').textContent = c === 'oui' ? t.thYesText : t.thNoText;
+    $('another').hidden = !!guest;
     $('rsvp').hidden = true;
     $('thanks').hidden = false;
+    updateFab();
+  }
+
+  function openForm(keepName) {
+    answered = null;
+    $('thanks').hidden = true;
+    $('rsvp').hidden = false;
+    if (!keepName) {
+      choice = null;
+      press(null);
+      $('nameInput').value = '';
+      $('msg').value = '';
+    }
+    $('send').textContent = T[lang].send;
+    refresh();
+    updateFab();
   }
 
   $('send').addEventListener('click', function () {
     var name = currentName();
-    if (!choice || !name) return;
-    var btn = $('send');
-    btn.disabled = true;
-    btn.textContent = 'Envoi…';
+    if (!choice || !name || sending) return;
+    sending = true;
+    $('send').disabled = true;
+    $('send').textContent = T[lang].sending;
     $('err').hidden = true;
     var body = new URLSearchParams();
     body.append(ENTRY.nom, name);
@@ -485,24 +704,24 @@
     if (msg) body.append(ENTRY.mot, msg);
     fetch(FORM, { method: 'POST', mode: 'no-cors', body: body })
       .then(function () {
+        sending = false;
         try { localStorage.setItem(STORE, JSON.stringify({ n: name, c: choice })); } catch (e) {}
         showThanks(name, choice);
-        $('thanks').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('thanks').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
         if (choice === 'oui') petals(36);
       })
       .catch(function () {
+        sending = false;
         $('err').hidden = false;
-        btn.textContent = 'Envoyer ma réponse';
+        $('send').textContent = T[lang].send;
         refresh();
       });
   });
 
-  $('again').addEventListener('click', function () {
-    $('thanks').hidden = true;
-    $('rsvp').hidden = false;
-    $('send').textContent = 'Envoyer ma réponse';
-    refresh();
-  });
+  $('again').addEventListener('click', function () { openForm(true); $('rsvp').scrollIntoView({ block: 'start' }); });
+  $('another').addEventListener('click', function () { openForm(false); $('rsvp').scrollIntoView({ block: 'start' }); $('nameInput').focus(); });
+
+  applyLang(lang);
 
   // Déjà répondu sur ce téléphone : on affiche directement le remerciement
   try {
