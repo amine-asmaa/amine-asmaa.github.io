@@ -434,7 +434,6 @@
   <section class="card rsvp reveal" style="--i:13" id="rsvp">
     <p class="caps" data-t="rsvpCaps">Réponse avant le 16 décembre</p>
     <h2 class="script" data-t="rsvpTitle">Serez-vous des nôtres&nbsp;?</h2>
-    <p class="note" id="oneEach" data-t="oneEach" hidden>Une réponse par personne : chacun répond pour lui-même.</p>
     <label class="field" id="nameField" hidden>
       <span data-t="nameLabel">Votre prénom et nom <b>*</b> <small>(obligatoire)</small></span>
       <input type="text" id="nameInput" autocomplete="name" autocapitalize="words" maxlength="80" data-tp="namePh" placeholder="Ex. : Mohamed Benali">
@@ -491,7 +490,6 @@
       lieuCaps: 'Dimanche 20 décembre · 15h', lieuTitle: 'Le lieu', venue: 'Palais Inès', street: 'Boulevard d\'Azbane, Casablanca',
       maps: 'Ouvrir dans Google Maps', waze: 'Itinéraire avec Waze',
       rsvpCaps: 'Réponse avant le 16 décembre', rsvpTitle: 'Serez-vous des nôtres&nbsp;?',
-      oneEach: 'Une réponse par personne : chacun répond pour lui-même.',
       nameLabel: 'Votre prénom et nom <b>*</b> <small>(obligatoire)</small>', namePh: 'Ex. : Mohamed Benali',
       needName: 'Merci de remplir, s\'il vous plaît, votre nom et prénom.',
       needChoice: 'Merci de choisir, s\'il vous plaît, « Oui » ou « Non ».',
@@ -521,7 +519,6 @@
       lieuCaps: 'الأحد 20 دجنبر · الساعة 3 ديال العشية', lieuTitle: 'المكان', venue: 'قصر إيناس', street: 'شارع أزبان، الدار البيضاء',
       maps: 'افتح الخريطة في Google Maps', waze: 'الطريق مع Waze',
       rsvpCaps: 'جاوبونا قبل 16 دجنبر', rsvpTitle: 'واش غادي تكونو معانا؟',
-      oneEach: 'جواب واحد لكل شخص: كل واحد يجاوب على راسو.',
       nameLabel: 'الاسم والنسب <b>*</b> <small>(ضروري)</small>', namePh: 'مثلا: محمد بنعلي',
       needName: 'عافاكم، كتبو الاسم والنسب ديالكم.',
       needChoice: 'عافاكم، اختارو «إيه» ولا «لا».',
@@ -595,7 +592,6 @@
 
   if (!guest) {
     $('nameField').hidden = false;
-    $('oneEach').hidden = false;
   }
 
   // Pétales dorés
