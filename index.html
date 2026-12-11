@@ -493,6 +493,8 @@
       nameLabel: 'Votre prénom et nom <b>*</b> <small>(obligatoire)</small>', namePh: 'Ex. : Mohamed Benali',
       needName: 'Merci de remplir, s\'il vous plaît, votre nom et prénom.',
       needChoice: 'Merci de choisir, s\'il vous plaît, « Oui » ou « Non ».',
+      needWishHard: 'Dans cette case, écrivez seulement votre prénom et nom. Vos félicitations vont dans la case « petit mot », plus bas.',
+      needWish: 'Dans cette case, écrivez seulement votre prénom et nom. Vos félicitations vont dans la case « petit mot », plus bas. Si c\'est bien votre nom, appuyez encore sur « Envoyer ».',
       yes: 'Oui, avec plaisir', no: 'Non, malheureusement',
       msgPh: 'Un petit mot pour les mariés (facultatif)',
       send: 'Envoyer ma réponse', sending: 'Envoi…',
@@ -522,6 +524,8 @@
       nameLabel: 'الاسم والنسب <b>*</b> <small>(ضروري)</small>', namePh: 'مثلا: محمد بنعلي',
       needName: 'عافاكم، كتبو الاسم والنسب ديالكم.',
       needChoice: 'عافاكم، اختارو «إيه» ولا «لا».',
+      needWishHard: 'عافاكم، فهاد الخانة كتبو غير الاسم والنسب. التهاني والدعاوي كتبوهم فخانة «كلمة صغيرة للعرسان» اللي لتحت.',
+      needWish: 'عافاكم، فهاد الخانة كتبو غير الاسم والنسب. التهاني والدعاوي كتبوهم فخانة «كلمة صغيرة للعرسان» اللي لتحت. إلا كان هادا هو سميتكم، ضغطو مرة أخرى على «صيفط الجواب».',
       yes: 'إيه، إن شاء الله', no: 'لا، سمحو لينا',
       msgPh: 'كلمة صغيرة للعرسان (إلا بغيتو)',
       send: 'صيفط الجواب', sending: 'كيتصيفط…',
@@ -669,13 +673,35 @@
 
   function firstName(n) { return (n || '').split(' ')[0]; }
   function currentName() { return guest || $('nameInput').value.replace(/\s+/g, ' ').trim(); }
-  var needShown = null;         // 'name' | 'choice' quand un message d'aide est affiché
+  var needShown = null;         // 'name' | 'wishHard' | 'wish' | 'choice' quand un message d'aide est affiché
+  // Félicitations écrites dans la case du nom (ex. « السلام عليكم مبروك… »).
+  // WISH_HARD : expressions qui ne sont jamais un nom → envoi refusé tant que la case n'est pas corrigée.
+  // WISH_SOFT : mots qui peuvent être un vrai nom (Salam, Mabrouk, Tahani…) → on prévient une fois,
+  // et un 2e appui sur Envoyer sans rien changer envoie quand même.
+  var WISH_HARD = [
+    /سلام\s*عليك/, /عليكم|عليكما/, /زفاف/, /شاء\s*الله|انشاء|إنشاء/, /بالرفاء/,
+    /مبرو+ك\s*(عليك|ليك|لكم|ليكم)/, /(ال|ا|أ)لف\s*مبرو+ك/, /مبارك\s*(عليك|لكم|ليكم)/,
+    /al[ae]?[iy]k(o?u)?m|alikoum|ale[iy]kum/i, /i?n\s*[cs]h?a['’ ]?\s*a?ll?ah/i, /zifaf/i,
+    /f[ée]licit/i, /congrat/i, /meilleurs? v(œ|oe|o)ux/i, /mabro+u?k\s*3l/i
+  ];
+  var WISH_SOFT = [
+    /^(ال)?سلام(\s|$)/, /مبرو+ك/, /البنين/, /تهاني|تهنئة|نهنئ/, /يكمل|اكمل|أكمل/, /بالخير|بالسعادة|الفرح/,
+    /\b(as+)?salam\b|\bslm\b/i, /mabro+u?k/i, /\bbravo\b/i
+  ];
+  function wishLevel(n) {
+    if (WISH_HARD.some(function (r) { return r.test(n); })) return 2;
+    if (WISH_SOFT.some(function (r) { return r.test(n); })) return 1;
+    return 0;
+  }
+  var wishOk = null;            // nom « doux » accepté malgré l'avertissement (2e appui sur Envoyer)
+  function isWishNeed() { return needShown === 'wish' || needShown === 'wishHard'; }
   function ready() { return !!choice && currentName().length >= 2; }
   function refresh() {
     var okName = currentName().length >= 2;
     $('send').disabled = sending;
     $('send').classList.toggle('wait', !ready());
-    if (okName) $('nameInput').classList.remove('missing');
+    if (isWishNeed() && !wishLevel(currentName())) needShown = null;
+    if (okName && !isWishNeed()) $('nameInput').classList.remove('missing');
     if (choice) $('choices').classList.remove('missing');
     if ((needShown === 'name' && okName) || (needShown === 'choice' && choice)) needShown = null;
     showNeed();
@@ -684,8 +710,9 @@
     var t = T[lang], need = $('need');
     need.hidden = !needShown;
     if (!needShown) return;
-    need.textContent = needShown === 'name' ? t.needName : t.needChoice;
-    var after = needShown === 'name' ? $('nameField') : $('choices');   // message juste sous la case concernée
+    need.textContent = needShown === 'name' ? t.needName : needShown === 'wishHard' ? t.needWishHard
+      : needShown === 'wish' ? t.needWish : t.needChoice;
+    var after = needShown === 'choice' ? $('choices') : $('nameField');   // message juste sous la case concernée
     if (after.nextSibling !== need) after.parentNode.insertBefore(need, after.nextSibling);
   }
   function press(v) { each('.choice', function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-v') === v ? 'true' : 'false'); }); }
@@ -755,6 +782,16 @@
     var name = currentName();
     if (name.length < 2) {
       needShown = 'name';
+      showNeed();
+      $('nameInput').classList.add('missing');
+      $('nameInput').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(function () { $('nameInput').focus(); }, reduced ? 0 : 400);
+      return;
+    }
+    var lvl = guest ? 0 : wishLevel(name);
+    if (lvl === 2 || (lvl === 1 && wishOk !== name)) {
+      wishOk = name;
+      needShown = lvl === 2 ? 'wishHard' : 'wish';
       showNeed();
       $('nameInput').classList.add('missing');
       $('nameInput').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
