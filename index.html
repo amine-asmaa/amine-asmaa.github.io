@@ -442,7 +442,7 @@
       <button class="choice" type="button" data-v="oui" aria-pressed="false"><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="yes">Oui, avec plaisir</span></button>
       <button class="choice" type="button" data-v="non" aria-pressed="false"><svg aria-hidden="true"><use href="#no"/></svg><span data-t="no">Non, malheureusement</span></button>
     </div>
-    <textarea id="msg" maxlength="500" data-tp="msgPh" placeholder="Un petit mot pour les mariés (facultatif)"></textarea>
+    <textarea id="msg" hidden maxlength="500" data-tp="msgPh" placeholder="Un petit mot pour les mariés (facultatif)"></textarea>
     <p class="need" id="need" role="alert" hidden></p>
     <button class="send wait" type="button" id="send">Envoyer ma réponse</button>
     <p class="err" id="err" data-t="err" hidden>La connexion a échoué. Vérifiez votre connexion Internet et réessayez.</p>
@@ -493,8 +493,8 @@
       nameLabel: 'Votre prénom et nom <b>*</b> <small>(obligatoire)</small>', namePh: 'Ex. : Mohamed Benali',
       needName: 'Merci de remplir, s\'il vous plaît, votre nom et prénom.',
       needChoice: 'Merci de choisir, s\'il vous plaît, « Oui » ou « Non ».',
-      needWishHard: 'Dans cette case, écrivez seulement votre prénom et nom. Vos félicitations vont dans la case « petit mot », plus bas.',
-      needWish: 'Dans cette case, écrivez seulement votre prénom et nom. Vos félicitations vont dans la case « petit mot », plus bas. Si c\'est bien votre nom, appuyez encore sur « Envoyer ».',
+      needWishHard: 'Dans cette case, écrivez seulement votre prénom et nom.',
+      needWish: 'Dans cette case, écrivez seulement votre prénom et nom. Si c\'est bien votre nom, appuyez encore sur « Envoyer ».',
       yes: 'Oui, avec plaisir', no: 'Non, malheureusement',
       msgPh: 'Un petit mot pour les mariés (facultatif)',
       send: 'Envoyer ma réponse', sending: 'Envoi…',
@@ -524,8 +524,8 @@
       nameLabel: 'الاسم والنسب <b>*</b> <small>(ضروري)</small>', namePh: 'مثلا: محمد بنعلي',
       needName: 'عافاكم، كتبو الاسم والنسب ديالكم.',
       needChoice: 'عافاكم، اختارو «إيه» ولا «لا».',
-      needWishHard: 'عافاكم، فهاد الخانة كتبو غير الاسم والنسب. التهاني والدعاوي كتبوهم فخانة «كلمة صغيرة للعرسان» اللي لتحت.',
-      needWish: 'عافاكم، فهاد الخانة كتبو غير الاسم والنسب. التهاني والدعاوي كتبوهم فخانة «كلمة صغيرة للعرسان» اللي لتحت. إلا كان هادا هو سميتكم، ضغطو مرة أخرى على «صيفط الجواب».',
+      needWishHard: 'عافاكم، فهاد الخانة كتبو غير الاسم والنسب.',
+      needWish: 'عافاكم، فهاد الخانة كتبو غير الاسم والنسب. إلا كان هادا هو سميتكم، ضغطو مرة أخرى على «صيفط الجواب».',
       yes: 'إيه، إن شاء الله', no: 'لا، سمحو لينا',
       msgPh: 'كلمة صغيرة للعرسان (إلا بغيتو)',
       send: 'صيفط الجواب', sending: 'كيتصيفط…',
@@ -698,6 +698,7 @@
   function ready() { return !!choice && currentName().length >= 2; }
   function refresh() {
     var okName = currentName().length >= 2;
+    $('msg').hidden = choice !== 'non';   // petit mot : seulement pour ceux qui ne viennent pas
     $('send').disabled = sending;
     $('send').classList.toggle('wait', !ready());
     if (isWishNeed() && !wishLevel(currentName())) needShown = null;
@@ -814,7 +815,7 @@
     var body = new URLSearchParams();
     body.append(ENTRY.nom, name);
     body.append(ENTRY.presence, VALUE[choice]);
-    var msg = $('msg').value.trim();
+    var msg = choice === 'non' ? $('msg').value.trim() : '';
     if (msg) body.append(ENTRY.mot, msg);
     post(body)
       .then(function () {
