@@ -208,6 +208,13 @@
   .btn.gold { background: linear-gradient(135deg, #b8955a, #94743a); color: #fffaf0; border-color: #8a6b33; }
   .btn svg { width: 18px; height: 18px; flex: none; }
 
+  /* ---------- Jour J (dès 15h) et lendemain ---------- */
+  .live { border-width: 2px; }
+  .live .live-text { font-size: 19px; line-height: 1.5; margin: 0 0 18px; text-wrap: balance; }
+  .live .street { margin-bottom: 22px; }
+  .phase-live #countdownCard, .phase-live #rsvp, .phase-live #thanks, .phase-live #toRsvp,
+  .phase-after #countdownCard, .phase-after #rsvp, .phase-after #thanks, .phase-after #toRsvp, .phase-after .lieu { display: none !important; }
+
   /* ---------- Réponse ---------- */
   .note { font-size: 16.5px; color: var(--gold-dark); line-height: 1.45; margin: -4px 0 16px; text-wrap: balance; }
   .field { display: block; text-align: start; margin-bottom: 8px; }
@@ -323,6 +330,7 @@
   html[lang="ar"] .choice { font-size: 21px; }
   html[lang="ar"] .send { font-size: 18px; font-weight: 700; }
   html[lang="ar"] .thanks p { font-size: 20px; line-height: 1.75; }
+  html[lang="ar"] .live .live-text { font-size: 21px; line-height: 1.75; }
   html[lang="ar"] .again { font-size: 18px; }
   html[lang="ar"] .to-rsvp { font-size: 19px; font-weight: 700; }
 
@@ -379,6 +387,24 @@
 </section>
 
 <main id="invitation" hidden>
+  <section class="card lieu live reveal" style="--i:0" id="liveCard" hidden>
+    <p class="caps" data-t="liveCaps">C'est aujourd'hui !</p>
+    <h2 class="script" data-t="liveTitle">La fête a commencé !</h2>
+    <p class="live-text" data-t="liveText">Venez vite nous rejoindre, nous vous attendons.</p>
+    <p class="venue" data-t="venue">Palais Inès</p>
+    <p class="street" data-t="street">Boulevard d'Azbane, Casablanca</p>
+    <div class="btns">
+      <a class="btn gold" href="https://maps.google.com/?cid=13818672586656631037" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#pin"/></svg><span data-t="maps">Ouvrir dans Google Maps</span></a>
+      <a class="btn" href="https://waze.com/ul?ll=33.5290669,-7.6653912&amp;navigate=yes&amp;zoom=17" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#nav"/></svg><span data-t="waze">Itinéraire avec Waze</span></a>
+    </div>
+  </section>
+
+  <section class="card thanks after reveal" style="--i:0" id="afterCard" hidden>
+    <p class="caps" dir="ltr">20 · 12 · 2026</p>
+    <h2 class="script" data-t="afterTitle">Merci du fond du cœur</h2>
+    <p data-t="afterText">Merci d'avoir partagé ce beau jour avec nous. Votre présence, vos messages et vos prières nous ont beaucoup touchés.</p>
+  </section>
+
   <article class="card arch invite">
     <svg class="crown reveal" style="--i:0" viewBox="0 0 120 30" aria-hidden="true">
       <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
@@ -471,7 +497,15 @@
   var ENTRY = { nom: 'entry.334060791', presence: 'entry.1423925109', mot: 'entry.1239146991' };
   var VALUE = { oui: 'Oui, avec plaisir', non: 'Non, malheureusement' }; // valeurs exactes du formulaire : ne pas traduire
   var STORE = 'mariage-amine-asmaa';
-  var WEDDING = new Date('2026-12-20T15:00:00+01:00');
+  var WEDDING = new Date('2026-12-20T15:00:00+01:00');      // 15h au Maroc (UTC+1)
+  var PARTY_END = new Date('2026-12-21T05:00:00+01:00');    // ensuite : page « Merci »
+  // Aperçu pour Amine : ?apercu=jourj (le 20/12 après 15h) ou ?apercu=apres (le lendemain). Sans effet sinon.
+  var PREVIEW = { jourj: '2026-12-20T15:00:05+01:00', apres: '2026-12-21T10:00:00+01:00' };
+  var shift = 0;
+  try { var ap = new URLSearchParams(location.search).get('apercu'); if (PREVIEW[ap]) shift = new Date(PREVIEW[ap]) - Date.now(); } catch (e) {}
+  function now() { return new Date(Date.now() + shift); }
+  var phase = 'before';         // 'before' | 'live' (20/12 dès 15h) | 'after' (à partir du 21/12, 5h)
+  var booted = false;
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var T = {
@@ -504,6 +538,8 @@
       thNo: 'Merci {p}', thNoText: 'Merci de nous avoir prévenus. Vous nous manquerez, et vous serez dans nos pensées ce jour-là.',
       again: 'Modifier ma réponse', another: 'Répondre pour une autre personne',
       toRsvp: 'Répondre à l\'invitation',
+      liveCaps: 'C\'est aujourd\'hui !', liveTitle: 'La fête a commencé !', liveText: 'Venez vite nous rejoindre, nous vous attendons.',
+      afterTitle: 'Merci du fond du cœur', afterText: 'Merci d\'avoir partagé ce beau jour avec nous. Votre présence, vos messages et vos prières nous ont beaucoup touchés.',
       footNames: 'Amine &amp; Asmaa'
     },
     ar: {
@@ -535,6 +571,8 @@
       thNo: 'شكرا {p}', thNoText: 'شكرا حيت علمتونا. غادي توحشونا، وغادي تكونو فبالنا داك النهار.',
       again: 'تبديل الجواب', another: 'جواب لشخص آخر',
       toRsvp: 'جاوبونا هنا',
+      liveCaps: 'اليوم هو النهار الكبير!', liveTitle: 'العرس بدا!', liveText: 'أجيو دغيا، راه كنتسناوكم.',
+      afterTitle: 'شكرا من القلب', afterText: 'شكرا حيت شاركتونا هاد النهار الزوين. حضوركم ورسائلكم ودعاويكم فرحونا بزاف.',
       footNames: 'أمين و أسماء'
     }
   };
@@ -622,7 +660,8 @@
   // Compte à rebours
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function tick() {
-    var ms = WEDDING - new Date();
+    if (booted) applyPhase();
+    var ms = WEDDING - now();
     if (ms <= 0) { $('countdownCard').hidden = true; return; }
     var s = Math.floor(ms / 1000);
     $('cdD').textContent = Math.floor(s / 86400);
@@ -636,7 +675,7 @@
   // Bouton « Répondre » : visible tant que la carte de réponse n'est pas à l'écran
   var seen = { rsvp: false, thanks: false };
   function updateFab() {
-    $('toRsvp').classList.toggle('off', !invitationShown || !!answered || seen.rsvp || seen.thanks);
+    $('toRsvp').classList.toggle('off', phase !== 'before' || !invitationShown || !!answered || seen.rsvp || seen.thanks);
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -670,6 +709,28 @@
       }); });
     }, wait + (reduced ? 0 : 800));
   });
+
+  // Jour J dès 15h : pas d'enveloppe, « La fête a commencé » + itinéraire en haut, plus de formulaire.
+  // À partir du 21/12 (5h) : « Merci ». Le changement se fait aussi en direct si la page est ouverte.
+  function applyPhase() {
+    var t = now(), p = t < WEDDING ? 'before' : t < PARTY_END ? 'live' : 'after';
+    if (p === phase) return;
+    phase = p;
+    document.documentElement.classList.toggle('phase-live', p === 'live');
+    document.documentElement.classList.toggle('phase-after', p === 'after');
+    $('liveCard').hidden = p !== 'live';
+    $('afterCard').hidden = p !== 'after';
+    if (!opened) {
+      opened = true;
+      $('enveloppe').hidden = true;
+      $('invitation').hidden = false;
+      invitationShown = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { $('invitation').classList.add('shown'); }); });
+    }
+    window.scrollTo(0, 0);
+    if (p === 'live') setTimeout(function () { petals(30); }, 300);
+    updateFab();
+  }
 
   function firstName(n) { return (n || '').split(' ')[0]; }
   function currentName() { return guest || $('nameInput').value.replace(/\s+/g, ' ').trim(); }
@@ -848,6 +909,9 @@
       showThanks(saved.n, saved.c);
     }
   } catch (e) {}
+
+  booted = true;
+  applyPhase();
 })();
 </script>
 </body>
